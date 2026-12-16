@@ -1,28 +1,91 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sure Power TrainingBook</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14213d">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f1ea;color:#14213d}
-header{background:#14213d;color:#fff;padding:22px 20px 18px;border-bottom:6px solid #f2a900}
-header small{color:#f2a900;letter-spacing:.12em;font-weight:700;font-size:13px}
-h1{margin:4px 0 0;font-size:28px;letter-spacing:.02em}
-main{max-width:820px;margin:0 auto;padding:20px}
-h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#6b6250;margin:22px 0 10px}
-.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:12px;padding:18px 20px;margin:0 0 14px;border-left:8px solid #f2a900;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.card:active{transform:scale(.99)}.card b{font-size:21px;display:block;margin-bottom:4px}.card span{color:#4a4a4a;font-size:16px;line-height:1.4}
-.note{background:#fff8e1;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.5}
-footer{color:#777;font-size:13px;text-align:center;padding:24px}
-</style></head><body>
-<header><small>SURE POWER</small><h1>TrainingBook</h1></header>
-<main>
-<h2>UPS 101 · Monday 12/21/2026</h2>
-<a class="card" href="ups101/guide/"><b>Student Field Guide</b><span>Your workbook for class and your reference after it. Fill in the boxes as we go. Calculators included.</span></a>
-<a class="card" href="ups101/simulator/"><b>Battery Charging Simulator</b><span>DC plant, battery charger and UPS side by side. Pull the AC, change the load and watch the battery charge and discharge.</span></a>
-<h2>Put it on your home screen</h2>
-<div class="note"><b>iPad / iPhone:</b> open this page in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>.<br><b>Laptop:</b> open in Chrome or Edge and click the install icon in the address bar, or just bookmark it.<br>Your answers in the field guide are saved on your own device only. Nothing is sent anywhere.</div>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TrainingBook · Sure Power</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TrainingBook"><meta name="theme-color" content="#111820">
+<link rel="stylesheet" href="tb.css">
+</head><body>
+<header class="top"><div class="wrap">
+<button class="hbtn" id="back" hidden onclick="if(history.length>1)history.back();else location.hash=''">◀ Back</button>
+<h1><small>Sure Power</small>Training<em>Book</em></h1>
+<a class="hbtn" href="#help">? Help</a>
+</div></header>
+
+<main class="wrap" id="v-home">
+<div class="note info" id="first"><b>New to TrainingBook?</b> Read the 1-minute guide first. <a href="#help">How to use TrainingBook</a></div>
+<a class="big" href="ups101/guide/"><span class="ic">📘</span><span><b>UPS 101 Field Guide</b><span id="prog">Class: Monday 12/21/2026 · Your workbook and field reference</span></span></a>
+
+<h2 class="sec">UPS 101 lessons</h2>
+<div class="tiles" id="lessons"></div>
+
+<h2 class="sec">Manual libraries <span class="beta">BETA</span></h2>
+<div class="tiles">
+<a class="tile" href="library/ups/"><span class="ic">⚡</span><b>UPS manuals</b><span>303 online docs · Eaton, Mitsubishi, Toshiba, Vertiv, ABB/GE, Schneider and more</span></a>
+<a class="tile" href="library/battery/"><span class="ic">🔋</span><b>Battery manuals</b><span>1,693 online docs · CSB, Leoch, EnerSys, Deka, C&amp;D, Stryten and more</span></a>
+<a class="tile" href="library/dc/"><span class="ic">🔌</span><b>DC power manuals</b><span>273 online docs · Hindle chargers, Vertiv NetSure, SENS, La Marche</span></a>
+</div>
+
+<h2 class="sec">Tools</h2>
+<div class="tiles">
+<div class="tile off"><span class="ic">📈</span><b>Battery Charging Simulator <span class="chip">Future</span></b><span>DC plant, battery charger and UPS side by side. Being reworked.</span></div>
+</div>
+
+<h2 class="sec">More</h2>
+<div class="tiles">
+<a class="tile" href="#help"><span class="ic">❔</span><b>How to use</b><span>Install, saving answers, offline</span></a>
+<a class="tile" href="#news"><span class="ic">📝</span><b>What's new</b><span id="lastv">Change log</span></a>
+</div>
+<footer>TrainingBook <span class="ver"></span> · Verify before you act: the unit's own, current manual always wins.</footer>
 </main>
-<footer>Verify before you act: the unit's own, current manual always wins.</footer>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+
+<main class="wrap help" id="v-help" hidden>
+<h2 class="sec">How to use TrainingBook</h2>
+<div class="note">TrainingBook is Sure Power's training app. It runs in the browser on an iPad, phone or laptop. No sign-in, no account.</div>
+<h3>1. Put it on your home screen (once)</h3>
+<ol><li><b>iPad / iPhone:</b> open the link in <b>Safari</b>, tap the Share button (square with an arrow), then <b>Add to Home Screen</b>.</li>
+<li><b>Android:</b> open in Chrome, ⋮ menu, <b>Install app</b> or <b>Add to Home screen</b>.</li>
+<li><b>Laptop:</b> open in Chrome or Edge and click the install icon at the right of the address bar, or just bookmark it.</li>
+<li>If the link came in an email, open it in Safari or Chrome, not in the email preview. The preview can't run the buttons.</li></ol>
+<h3>2. Getting around</h3>
+<ol><li><b>◀ Back</b> takes you to the page you were just on. <b>⌂ Home</b> always brings you back here.</li>
+<li>In the field guide, use the page list (top on a tablet, left side on a laptop) or <b>Next ▶</b> at the bottom of each page.</li></ol>
+<h3>3. Your answers</h3>
+<ol><li>Boxes you fill in the field guide save automatically <b>on this device, in this browser</b>. Nothing is sent anywhere.</li>
+<li>Use the same device and browser to keep your answers. Clearing Safari's history and website data erases them.</li>
+<li>On a laptop, <b>Print all</b> makes a paper copy with your answers.</li></ol>
+<h3>4. No signal?</h3>
+<ol><li>Open TrainingBook once with signal. After that, the field guide opens anywhere.</li>
+<li>Manual library links open the maker's website, so those need signal.</li></ol>
+<h3>5. Manual libraries (beta)</h3>
+<ol><li>Search by model, family or document number, or pick a maker.</li>
+<li>Tap ☆ to keep a document in <b>My docs</b> on this device.</li>
+<li>These are online links only. The full library, with every downloaded file, is coming to the company intranet.</li>
+<li>Always check that the manual matches <b>your</b> unit's model and revision.</li></ol>
+<h3>6. Questions or mistakes</h3>
+<ol><li>Tell your instructor. Every fix is listed in <a href="#news">What's new</a>.</li></ol>
+</main>
+
+<main class="wrap" id="v-news" hidden>
+<h2 class="sec">What's new</h2>
+<table class="log"><tr><th style="width:110px">Version</th><th>What changed</th></tr>
+<tr><td><b>v0.2</b><br>2026-12-16</td><td>App-style home page with lesson tiles and help. Back and Home on every page. Online manual libraries (beta): UPS, battery and DC power, links to the makers' own documents only. Simulator set aside as "Future" while it's reworked. Field guide v0.2 (slimmer header on tablets, its own change log). Pages are kept out of search engines.</td></tr>
+<tr><td><b>v0.1</b><br>2026-12-16</td><td>First version: UPS 101 Field Guide and Battery Charging Simulator moved from email attachments to a web link that works on iPads.</td></tr>
+</table>
+<p class="muted small">Field guide changes are listed on the guide's own <a href="ups101/guide/#news">What's new</a> page.</p>
+</main>
+
+<script>
+const VER='v0.2 · 2026-12-16';document.querySelectorAll('.ver').forEach(e=>e.textContent=VER);document.getElementById('lastv').textContent='Latest: '+VER;
+const L=[['case','1','The opening case'],['safety','2','Safety: what can be live'],['inside','3',"What's inside a UPS"],['basics','4','Electrical basics'],['modes','5','Modes, panel and alarms'],['batt','6','Batteries: the UPS as a charger'],['bypass','7','Bypass and breaker names'],['verify','8','Verify before you act'],['bay','9','Test bay worksheet'],['close','10','Closing case'],['gloss','11','Glossary']];
+document.getElementById('lessons').innerHTML=L.map(x=>'<a class="tile" href="ups101/guide/#'+x[0]+'"><span class="n">'+x[1]+'</span><b>'+x[2]+'</b></a>').join('');
+try{const d=JSON.parse(localStorage.getItem('ups101fg_v1')||'{}');const n=Object.values(d).filter(v=>v&&String(v).trim()&&v!==false).length;
+ if(n){document.getElementById('prog').textContent='Continue where you left off · '+n+' answer'+(n>1?'s':'')+' saved on this device';}
+ if(localStorage.getItem('tb_seen'))document.getElementById('first').hidden=true;}catch(e){}
+function view(){const h=location.hash.slice(1);const v=['help','news'].includes(h)?h:'home';
+ ['home','help','news'].forEach(x=>document.getElementById('v-'+x).hidden=x!==v);document.getElementById('back').hidden=v==='home';
+ if(v==='help'){try{localStorage.setItem('tb_seen','1')}catch(e){}}window.scrollTo(0,0);}
+window.addEventListener('hashchange',view);view();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
 </body></html>

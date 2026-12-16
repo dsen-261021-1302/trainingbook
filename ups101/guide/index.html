@@ -11,6 +11,7 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display
 header h1{font-size:19px;margin:0;letter-spacing:.5px;text-transform:uppercase}
 header .sp{flex:1}
 header button{background:var(--amber);color:var(--navy);border:0;border-radius:6px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:14px}
+header a.hb{color:#fff;text-decoration:none;border:1px solid #fff6;border-radius:6px;padding:6px 11px;font-weight:700;font-size:14px}
 header button.ghost{background:transparent;color:#fff;border:1px solid #fff6}
 .wrap{display:flex;min-height:calc(100vh - 52px)}
 nav{width:230px;flex:none;background:#fff;border-right:1px solid #ddd;padding:10px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
@@ -54,16 +55,17 @@ label.q{display:block;font-weight:700;margin:12px 0 4px;color:var(--navy)}
 .stamp{font-size:13px;color:#666}
 svg text{font-family:Arial,sans-serif}
 .glos dt{font-weight:700;color:var(--navy);margin-top:10px}.glos dd{margin:2px 0 0 0}
-@media (max-width:900px){nav{display:none}#jump{display:inline-block!important}header h1{font-size:15px}main{padding:16px}}
+@media (max-width:900px){nav{display:none}#jump{display:inline-block!important;flex:1 1 100%;min-height:40px}header{gap:8px;padding:8px 10px}header h1{font-size:15px}header .wide{display:none}main{padding:16px}h2{font-size:26px}}
 @media print{header,nav,.pager,.noprint{display:none!important}section{display:block!important;page-break-after:always}main{max-width:none;padding:0}.box,.card,table{break-inside:avoid}body{font-size:13px}textarea,input{border:1px solid #999;background:#fff}}
 </style></head>
 <body>
 <header>
- <h1>UPS 101 · Student Field Guide</h1><span class="sp"></span>
+ <button class="ghost" onclick="if(history.length>1)history.back();else location.href='../../'" title="Back">◀ Back</button>
+ <a class="hb" href="../../" title="TrainingBook home">⌂ Home</a>
+ <h1>UPS 101 · Field Guide</h1><span class="sp"></span>
  <select id="jump" class="noprint" style="display:none;font-size:15px;padding:6px;border-radius:6px"></select>
- <button class="ghost" onclick="history.back()">◀ Back</button>
- <button class="ghost" onclick="go('home')">Start</button>
- <button onclick="window.print()">Print all</button>
+ <button class="ghost wide" onclick="go('home')">Contents</button>
+ <button class="wide" onclick="window.print()">Print all</button>
 </header>
 <div class="wrap">
 <nav id="nav"></nav>
@@ -74,7 +76,7 @@ svg text{font-family:Arial,sans-serif}
 <p class="eyebrow">Sure Power · UPS 101 · Monday 12/21/2026</p>
 <h2>Your UPS field guide</h2>
 <p>This guide follows the class block by block. Each page has the key points, and a few boxes for <b>you</b> to fill in. Keep it. It is meant to be used in the field after class.</p>
-<div class="box tip"><b>Your answers save on this computer automatically</b> (in this browser only). Use <b>Print all</b> to get a paper copy with your answers on it.</div>
+<div class="box tip"><b>Your answers save on this device automatically</b> (in this browser only, nothing is sent anywhere). On a laptop, use <b>Print all</b> to get a paper copy with your answers on it.</div>
 <label class="q">Your name</label><input type="text" data-k="name">
 <label class="q">Today's date</label><input type="text" data-k="date">
 <h3>The one rule behind every page</h3>
@@ -246,7 +248,7 @@ svg text{font-family:Arial,sans-serif}
 <div class="card"><h4>Different</h4>About 500 V DC, usually floating. Less ride-through (or none) while the string is out. The UPS alarms, then has to recharge the string.</div></div>
 <p class="stamp">A UPS "battery test" from the panel is usually a short check, not a capacity test.</p>
 <h3>Simulator</h3>
-<div class="box tip">Open the <b>Battery Charging Simulator</b> file you were sent. Start on the DC Plant tab (you know this one), then switch to UPS and pull the AC on both. Compare. Note what surprised you:</div>
+<div class="box tip">Your instructor will run the <b>Battery Charging Simulator</b> on the big screen: first a DC plant (you know this one), then a UPS, pulling the AC on both. Note what surprised you:</div>
 <textarea data-k="sim1"></textarea>
 <h3>Cells, blocks and strings</h3>
 <div class="cards"><div class="card"><h4>2 V</h4>One lead-acid cell (nominal)</div><div class="card"><h4>12 V</h4>Typical VRLA block: 6 cells in one case</div><div class="card"><h4>~545 V</h4>Example: 240 cells × 2.27 V float</div></div>
@@ -368,6 +370,17 @@ svg text{font-family:Arial,sans-serif}
 <dt>MIS, MBP, MOB</dt><dd>Eaton names: maintenance isolation, maintenance bypass, module output breaker.</dd>
 </dl>
 </section>
+<section id="news" data-t="What's new" data-n="i">
+<p class="eyebrow">Change log</p>
+<h2>What's new in this guide</h2>
+<table><tr><th style="width:120px">Version</th><th>What changed</th></tr>
+<tr><td><b>v0.2</b><br>2026-12-16</td><td>Now lives in TrainingBook: Back and Home buttons on every page, a slimmer header on phones and tablets, and Print only on laptops. "Saved on this device" wording. Simulator now shown by the instructor (the student version is coming later). Added this change log.</td></tr>
+<tr><td><b>v0.1</b><br>2026-12-16</td><td>Batteries page grown for battery techs: DC plant vs UPS fill-in table, runtime budget, constant power, recharge, BCT on a UPS string. Arc flash and floating DC card. New class times (batteries block is 45 min). Page dropdown on tablets. Read-only view for email previews.</td></tr>
+<tr><td><b>v0.0</b><br>2026-12-15</td><td>First draft: 11 pages that follow the class, fill-in boxes saved on the device, kVA/kW and string calculators, test bay worksheet, glossary.</td></tr>
+</table>
+<p class="stamp">Found a mistake or something missing? Tell your instructor.</p>
+</section>
+
 
 <div class="pager noprint"><button id="prev">◀ Previous</button><button id="next">Next ▶</button></div>
 </main></div>

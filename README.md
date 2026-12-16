@@ -7,7 +7,8 @@ Training pages for Sure Power technicians. Runs in the browser on iPad, iPhone, 
 ## What's here
 
 - `ups101/guide/`: UPS 101 Student Field Guide (workbook + reference, calculators). Answers are saved in the browser on that device only (localStorage key `ups101fg_v1`).
-- `ups101/simulator/`: Battery Charging Simulator (DC Plant / Battery Charger / UPS tabs). Illustrative teaching model, not a sizing tool.
+- `library/ups/`, `library/battery/`, `library/dc/`: online manual finders (beta). Links to the makers' own documents only; nothing is hosted here.
+- Battery Charging Simulator: shown as "Future" on the home page while it is reworked (not published).
 
 ## Install (once per device)
 
@@ -21,3 +22,8 @@ Pages are plain self-contained HTML. After changing one, bump `CACHE` in `sw.js`
 ## Privacy
 
 Public site: generic training content only. No customer names, sites or job data.
+
+## Change log
+
+- **v0.2 · 2026-12-16**: App-style home (lesson tiles, help, What's new). Back and Home on every page. Online manual libraries (beta): 303 UPS, 1,693 battery, 273 DC power links. Simulator taken off the site ("Future"). Field guide v0.2. noindex on all pages.
+- **v0.1 · 2026-12-16**: First push: field guide + simulator.
