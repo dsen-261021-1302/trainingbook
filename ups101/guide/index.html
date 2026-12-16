@@ -419,7 +419,7 @@ secs.forEach(s=>{
 });
 const jump=document.getElementById('jump');secs.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.dataset.n+'  '+x.dataset.t;jump.appendChild(o)});jump.onchange=()=>go(jump.value);
 const OPEN=Date.UTC(2026,11,21,13,0,0); // Mon 12/21/2026 8:00 AM Eastern
-try{if(new URLSearchParams(location.search).has('instructor'))localStorage.setItem('ups101_instr','1')}catch(e){}
+try{const P=new URLSearchParams(location.search);if(P.has('instructor'))localStorage.setItem('ups101_instr','1');if(P.has('student'))localStorage.removeItem('ups101_instr')}catch(e){}
 let instr=false;try{instr=localStorage.getItem('ups101_instr')==='1'}catch(e){}
 const LOCKED=new Set(['case','safety','inside','basics','modes','batt','bypass','verify','bay','close']);
 function isLocked(id){return LOCKED.has(id)&&Date.now()<OPEN&&!instr}

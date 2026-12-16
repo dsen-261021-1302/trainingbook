@@ -1,5 +1,5 @@
 // Network first, cached copy when offline. Bump CACHE when pages change.
-const CACHE = "trainingbook-v5";
+const CACHE = "trainingbook-v6";
 const FILES = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png",
   "tb.css", "ups101/guide/", "library/ups/", "library/battery/", "library/dc/"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
