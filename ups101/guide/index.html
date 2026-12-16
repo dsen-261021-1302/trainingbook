@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#14213d">
+<title>UPS 101 Student Field Guide</title>
+
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--navy:#14213D;--light:#F7F6F1;--panel:#ECE9DF;--amber:#F2A900;--amberdk:#8A5300;--red:#B42318;--green:#1E6B3A;--ink:#1d2330}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--light);color:var(--ink);font-size:17px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+header h1{font-size:19px;margin:0;letter-spacing:.5px;text-transform:uppercase}
+header .sp{flex:1}
+header button{background:var(--amber);color:var(--navy);border:0;border-radius:6px;padding:7px 12px;font-weight:700;cursor:pointer;font-size:14px}
+header button.ghost{background:transparent;color:#fff;border:1px solid #fff6}
+.wrap{display:flex;min-height:calc(100vh - 52px)}
+nav{width:230px;flex:none;background:#fff;border-right:1px solid #ddd;padding:10px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto}
+nav a{display:flex;gap:8px;align-items:center;padding:8px 14px;color:var(--ink);text-decoration:none;border-left:6px solid transparent;font-size:15px}
+nav a .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--panel);text-align:center;line-height:26px;font-weight:700;font-size:13px}
+nav a:hover{background:var(--panel)}
+nav a.on{border-left-color:var(--amber);background:#fff7df;font-weight:700}
+nav a.on .n{background:var(--amber)}
+nav .done{margin-left:auto;color:var(--green);font-weight:700}
+main{flex:1;padding:24px 34px 80px;max-width:1000px}
+section{display:block;scroll-margin-top:70px;border-bottom:3px solid #ddd;padding-bottom:20px}.js section{display:none;border:0}.js section.on{display:block}
+.nojs-note{background:#fde7e5;border-left:8px solid #B42318;padding:10px 16px;margin:0 0 16px;border-radius:8px}.js .nojs-note{display:none}
+.eyebrow{color:var(--amberdk);text-transform:uppercase;font-weight:700;letter-spacing:1px;font-size:13px;margin:0}
+h2{font-size:32px;margin:4px 0 14px;color:var(--navy)}
+h3{color:var(--navy);margin:22px 0 8px;font-size:21px}
+.box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 18px;margin:12px 0}
+.warn{border-left:8px solid var(--red)}
+.tip{border-left:8px solid var(--amber)}
+.ok{border-left:8px solid var(--green)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px 14px}
+.card b.tag{display:inline-block;background:var(--red);color:#fff;border-radius:4px;padding:1px 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.card b.tag.g{background:var(--green)}
+.card h4{margin:6px 0 4px;color:var(--navy);font-size:18px}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 10px;font-size:15px}
+td{border-bottom:1px solid #e3e0d6;padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#faf9f5}
+textarea,input[type=text],input[type=number]{width:100%;font:inherit;border:1px solid #bbb;border-radius:6px;padding:6px 8px;background:#fffdf5}
+textarea{min-height:64px;resize:vertical}
+td input[type=text]{min-width:110px}
+label.q{display:block;font-weight:700;margin:12px 0 4px;color:var(--navy)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.chk input{width:28px;height:28px;flex:none;margin-top:2px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end}
+.res{font-size:19px;font-weight:700;padding:10px;border-radius:8px;background:var(--panel);margin-top:10px}
+.res.bad{background:#fde7e5;color:var(--red)}.res.good{background:#e5f3ea;color:var(--green)}
+.pager{display:flex;justify-content:space-between;margin-top:30px}
+.pager button{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:15px;cursor:pointer}
+.big{font-size:22px;font-weight:700;color:var(--navy)}
+.stamp{font-size:13px;color:#666}
+svg text{font-family:Arial,sans-serif}
+.glos dt{font-weight:700;color:var(--navy);margin-top:10px}.glos dd{margin:2px 0 0 0}
+@media (max-width:900px){nav{display:none}#jump{display:inline-block!important}header h1{font-size:15px}main{padding:16px}}
+@media print{header,nav,.pager,.noprint{display:none!important}section{display:block!important;page-break-after:always}main{max-width:none;padding:0}.box,.card,table{break-inside:avoid}body{font-size:13px}textarea,input{border:1px solid #999;background:#fff}}
+</style></head>
+<body>
+<header>
+ <h1>UPS 101 · Student Field Guide</h1><span class="sp"></span>
+ <select id="jump" class="noprint" style="display:none;font-size:15px;padding:6px;border-radius:6px"></select>
+ <button class="ghost" onclick="history.back()">◀ Back</button>
+ <button class="ghost" onclick="go('home')">Start</button>
+ <button onclick="window.print()">Print all</button>
+</header>
+<div class="wrap">
+<nav id="nav"></nav>
+<main>
+<div class="nojs-note"><b>You're seeing the read-only view.</b> This viewer doesn't run the page's controls, so the tabs, calculators and saved answers won't work here. Open it from the class link in a web browser (Safari, Chrome or Edge) to use everything.</div>
+
+<section id="home" data-t="How to use this guide" data-n="★">
+<p class="eyebrow">Sure Power · UPS 101 · Monday 12/21/2026</p>
+<h2>Your UPS field guide</h2>
+<p>This guide follows the class block by block. Each page has the key points, and a few boxes for <b>you</b> to fill in. Keep it. It is meant to be used in the field after class.</p>
+<div class="box tip"><b>Your answers save on this computer automatically</b> (in this browser only). Use <b>Print all</b> to get a paper copy with your answers on it.</div>
+<label class="q">Your name</label><input type="text" data-k="name">
+<label class="q">Today's date</label><input type="text" data-k="date">
+<h3>The one rule behind every page</h3>
+<div class="box warn"><span class="big">Verify before you act.</span><br>Models, manuals and firmware change, and they can change the procedure. This guide teaches the ideas. The steps for any real unit come from <b>that unit's own, current manual</b>, every time.</div>
+<h3>Pages</h3>
+<div id="toc" class="cards"></div>
+<p class="stamp">Version 0.1 · draft for review · built from the UPS 101 classroom deck</p>
+</section>
+
+<section id="case" data-t="The opening case" data-n="1">
+<p class="eyebrow">8:00 · Opening case</p>
+<h2>The blank screen</h2>
+<div class="box"><span class="big">The UPS screen is blank. The equipment it feeds is still running.</span></div>
+<label class="q">1. What do you know for sure?</label><textarea data-k="case1"></textarea>
+<label class="q">2. What could still be live?</label><textarea data-k="case2"></textarea>
+<div class="box tip">Don't look anything up yet. Write what you think now. We come back to this card this afternoon on a real unit (page 9).</div>
+</section>
+
+<section id="safety" data-t="Safety: what can be live" data-n="2">
+<p class="eyebrow">8:15 · Safety</p>
+<h2>A UPS has more than one way to be live</h2>
+<div class="cards">
+<div class="card"><b class="tag">Live</b><h4>1. Utility input</h4>The normal feed to the rectifier.</div>
+<div class="card"><b class="tag">Live</b><h4>2. Bypass input</h4>Often a separate feed, from a separate breaker.</div>
+<div class="card"><b class="tag">Live</b><h4>3. Battery</h4>Hundreds of volts DC. No off switch on the chemistry.</div>
+<div class="card"><b class="tag">Live</b><h4>4. Backfeed</h4>Output, parallel units or a maintenance bypass feeding back in.</div>
+<div class="card"><b class="tag">Live</b><h4>5. Stored energy</h4>DC capacitors hold a charge after everything is open.</div>
+</div>
+<div class="box warn"><b>Opening one breaker removes one source.</b> The other four can still be there.</div>
+<h3>Dark is not dead</h3>
+<ol>
+<li>The UPS "off" button stops the inverter. It does not open the inputs or the battery.</li>
+<li>On maintenance bypass the load runs around the UPS. The screen can be dark while the bypass bus, output terminals and battery are live.</li>
+<li>A blank display can be a failed power supply or display board, with everything behind it still energized.</li>
+</ol>
+<h3>Open everything. Then wait. Then test.</h3>
+<div class="box"><b>Capacitor wait:</b> the manuals we checked (Liebert EXM, Liebert NX 10–30 kVA, Eaton 9395, Schneider Galaxy VX) all say <b>5 minutes</b>. Other models give other times. Read the door label and the manual for <b>that</b> unit.</div>
+<div class="box ok"><b>Live – dead – live:</b><br>1. Test your meter on a known live source.<br>2. Test the circuit.<br>3. Test the meter again on the known live source.</div>
+<label class="q">The wait time on the test bay unit's label / manual:</label><input type="text" data-k="waittime">
+<h3>Two more things before the door opens</h3>
+<div class="cards"><div class="card"><b class="tag">Read it</b><h4>The arc flash label</h4>It gives the hazard and the PPE for this equipment. Wear what it calls for, under Sure Power's safety rules. No label, or it doesn't match? Stop and call.</div>
+<div class="card"><b class="tag">Different</b><h4>UPS DC is usually floating</h4>A −48 V plant is usually positive-grounded. Most UPS strings aren't grounded at all. A ground-fault alarm means one point is already touching ground.</div></div>
+<h3>When to stop and call</h3>
+<div class="chk"><input type="checkbox" data-k="st1"><span>1. I can't name every source feeding this unit.</span></div>
+<div class="chk"><input type="checkbox" data-k="st2"><span>2. The labels, the drawing and what I see don't match.</span></div>
+<div class="chk"><input type="checkbox" data-k="st3"><span>3. An interlock or key won't let me do the next step. (Never force one.)</span></div>
+<div class="chk"><input type="checkbox" data-k="st4"><span>4. I don't have the manual for this model and revision.</span></div>
+<div class="chk"><input type="checkbox" data-k="st5"><span>5. Anything smells, sounds or reads wrong.</span></div>
+<div class="box tip"><b>The stop call:</b> "I am at UPS ____. I can see ____. I cannot confirm ____. I am stopping until someone checks." Stopping is a skill, not a failure.</div>
+</section>
+
+<section id="inside" data-t="What's inside a UPS" data-n="3">
+<p class="eyebrow">9:00 · What's inside</p>
+<h2>The blocks and the paths</h2>
+<svg viewBox="0 0 900 300" width="100%" style="background:#fff;border:1px solid #ddd;border-radius:10px">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#14213D"/></marker></defs>
+<text x="20" y="175" font-size="16" fill="#14213D" font-weight="bold">Utility in</text>
+<line x1="95" y1="170" x2="140" y2="170" stroke="#14213D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="140" y="140" width="130" height="60" rx="8" fill="#ECE9DF" stroke="#14213D"/><text x="205" y="176" font-size="16" text-anchor="middle">Rectifier</text>
+<line x1="270" y1="170" x2="320" y2="170" stroke="#14213D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="320" y="140" width="130" height="60" rx="8" fill="#ECE9DF" stroke="#14213D"/><text x="385" y="168" font-size="16" text-anchor="middle">DC bus</text><text x="385" y="188" font-size="13" text-anchor="middle">(capacitors)</text>
+<line x1="385" y1="200" x2="385" y2="240" stroke="#B42318" stroke-width="3"/>
+<rect x="330" y="240" width="110" height="44" rx="8" fill="#fde7e5" stroke="#B42318"/><text x="385" y="268" font-size="15" text-anchor="middle">Battery</text>
+<line x1="450" y1="170" x2="500" y2="170" stroke="#14213D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="500" y="140" width="130" height="60" rx="8" fill="#ECE9DF" stroke="#14213D"/><text x="565" y="176" font-size="16" text-anchor="middle">Inverter</text>
+<line x1="630" y1="170" x2="680" y2="170" stroke="#14213D" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="680" y="120" width="110" height="80" rx="8" fill="#fff3cc" stroke="#8A5300"/><text x="735" y="158" font-size="15" text-anchor="middle">Static</text><text x="735" y="178" font-size="15" text-anchor="middle">switch</text>
+<line x1="790" y1="160" x2="840" y2="160" stroke="#14213D" stroke-width="3" marker-end="url(#ar)"/><text x="845" y="165" font-size="16" font-weight="bold" fill="#14213D">Load</text>
+<text x="20" y="65" font-size="16" fill="#8A5300" font-weight="bold">Bypass in</text>
+<path d="M100,60 L735,60 L735,118" fill="none" stroke="#8A5300" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#ar)"/>
+<text x="420" y="50" font-size="14" fill="#8A5300">bypass path (raw utility, not protected)</text>
+</svg>
+<p>Maintenance bypass is a separate set of breakers that routes power around the whole UPS. It is not shown here.</p>
+<h3>Fill in: what each block does</h3>
+<table><tr><th>Block</th><th>Its job (your words)</th><th>What to know in the field</th></tr>
+<tr><td><b>Rectifier</b></td><td><input type="text" data-k="j1"></td><td><input type="text" data-k="j1b"></td></tr>
+<tr><td><b>DC bus</b></td><td><input type="text" data-k="j2"></td><td><input type="text" data-k="j2b"></td></tr>
+<tr><td><b>Battery</b></td><td><input type="text" data-k="j3"></td><td><input type="text" data-k="j3b"></td></tr>
+<tr><td><b>Inverter</b></td><td><input type="text" data-k="j4"></td><td><input type="text" data-k="j4b"></td></tr>
+<tr><td><b>Static switch</b></td><td><input type="text" data-k="j5"></td><td><input type="text" data-k="j5b"></td></tr>
+<tr><td><b>Bypass</b></td><td><input type="text" data-k="j6"></td><td><input type="text" data-k="j6b"></td></tr>
+</table>
+<details class="box noprint"><summary><b>Check your answers</b></summary>
+<table><tr><th>Block</th><th>Its job</th><th>Field note</th></tr>
+<tr><td>Rectifier</td><td>Turns utility AC into DC and charges the battery</td><td>Fed by the rectifier input breaker</td></tr>
+<tr><td>DC bus</td><td>Holds DC; the battery connects here</td><td>Capacitors stay charged after shutdown</td></tr>
+<tr><td>Battery</td><td>Feeds the inverter when the utility is lost</td><td>Live all the time, breaker open or not</td></tr>
+<tr><td>Inverter</td><td>Turns DC back into clean AC for the load</td><td>"Load on inverter" = protected</td></tr>
+<tr><td>Static switch</td><td>Moves the load between inverter and bypass, fast</td><td>Needs the bypass in sync first</td></tr>
+<tr><td>Bypass</td><td>Raw utility straight to the load</td><td>Often a separate input breaker</td></tr></table></details>
+</section>
+
+<section id="basics" data-t="Electrical basics" data-n="4">
+<p class="eyebrow">9:30 · Electrical basics</p>
+<h2>AC, DC, three-phase, kVA and kW</h2>
+<div class="cards">
+<div class="card"><h4>AC</h4>Utility, bypass and output. Changes direction 60 times a second.</div>
+<div class="card"><h4>DC</h4>Battery and DC bus. Steady, one direction. A DC arc doesn't go out by itself the way AC can.</div>
+<div class="card"><h4>Three-phase</h4>Three AC feeds, each offset by a third of a cycle. Smoother power, smaller wire.</div>
+</div>
+<table><tr><th>System</th><th>Phase to phase</th><th>Phase to neutral</th><th>Where you'll see it</th></tr>
+<tr><td>480/277 V</td><td>480 V</td><td>277 V</td><td>Larger UPS inputs and outputs</td></tr>
+<tr><td>208/120 V</td><td>208 V</td><td>120 V</td><td>Smaller UPS, IT loads, outputs after a transformer</td></tr></table>
+<h3>Two ratings, two limits</h3>
+<p><b>kVA</b> is the total the UPS can carry (volts × amps). <b>kW</b> is the real work the load does. A UPS has a limit for each, and a load can be under one and over the other.</p>
+<div class="box tip"><b>Two-limit check calculator</b> (use nameplate numbers)
+<div class="calc" style="margin-top:8px">
+<div><label>UPS kVA rating</label><input type="number" id="c_kva" data-k="c_kva" value="100"></div>
+<div><label>UPS kW rating</label><input type="number" id="c_kw" data-k="c_kw" value="80"></div>
+<div><label>Load kVA</label><input type="number" id="c_lkva" data-k="c_lkva" value="90"></div>
+<div><label>Load power factor</label><input type="number" step="0.01" id="c_pf" data-k="c_pf" value="0.95"></div>
+</div><div id="c_out" class="res"></div></div>
+<p class="stamp">Older UPSs were often rated at 0.8 power factor (kW = 80% of kVA). Modern IT loads run close to 1.0, so they can hit the kW limit first.</p>
+<label class="q">From a test bay nameplate: kVA ____ kW ____ input V ____ output V ____</label><input type="text" data-k="nameplate1">
+</section>
+
+<section id="modes" data-t="Modes, panel and alarms" data-n="5">
+<p class="eyebrow">10:15 · Modes, panel, alarms</p>
+<h2>Which path is feeding the load?</h2>
+<table><tr><th>Mode</th><th>Power path</th><th>Load protected?</th></tr>
+<tr><td><b>Normal</b></td><td>Rectifier → DC bus → inverter</td><td style="color:var(--green);font-weight:700">Yes</td></tr>
+<tr><td><b>Battery</b></td><td>Utility lost; battery feeds the inverter</td><td style="color:var(--amberdk);font-weight:700">Yes, on a clock</td></tr>
+<tr><td><b>Static bypass</b></td><td>Static switch sends raw bypass power to the load</td><td style="color:var(--red);font-weight:700">No</td></tr>
+<tr><td><b>Maintenance bypass</b></td><td>Breakers route power around the whole UPS</td><td style="color:var(--red);font-weight:700">No</td></tr></table>
+<p class="stamp">Eco or high-efficiency modes run on bypass and switch to the inverter when needed. The panel will say which mode it is in.</p>
+<h3>Static bypass: asked for, or forced?</h3>
+<div class="cards"><div class="card"><h4>Requested</h4>Someone chose it at the panel, usually before maintenance. The UPS checks the bypass is in sync first.</div>
+<div class="card"><h4>Forced</h4>The UPS went there by itself: overload, inverter fault, overheating. <b>Something is wrong.</b> Don't fix it by switching. Record and call.</div></div>
+<h3>Read the panel before you touch it</h3>
+<div class="chk"><input type="checkbox" data-k="p1"><span>1. Which path is lit to the load</span></div>
+<div class="chk"><input type="checkbox" data-k="p2"><span>2. Battery: charging, floating or discharging</span></div>
+<div class="chk"><input type="checkbox" data-k="p3"><span>3. Any breaker shown open</span></div>
+<div class="chk"><input type="checkbox" data-k="p4"><span>4. Active alarms</span></div>
+<h3>Alarm record (fill in when you see one)</h3>
+<table><tr><th style="width:30%">Item</th><th>What you saw</th></tr>
+<tr><td>Unit ID / model</td><td><input type="text" data-k="a1"></td></tr>
+<tr><td>Date and time</td><td><input type="text" data-k="a2"></td></tr>
+<tr><td>Mode shown</td><td><input type="text" data-k="a3"></td></tr>
+<tr><td>Alarm text (exact)</td><td><input type="text" data-k="a4"></td></tr>
+<tr><td>Event log photographed?</td><td><input type="text" data-k="a5"></td></tr>
+<tr><td>Who I called</td><td><input type="text" data-k="a6"></td></tr></table>
+<div class="box warn">Don't reset or silence an alarm and walk away. The event log is the history, and a reset can clear the clue the next tech needs.</div>
+</section>
+
+<section id="batt" data-t="Batteries: the UPS as a charger" data-n="6">
+<p class="eyebrow">10:40 · Batteries: the UPS as a charger</p>
+<h2>You already know this part</h2>
+<p>A UPS is a rectifier plant with an inverter on it. Fill in the left column from what you do every day.</p>
+<table><tr><th>Item</th><th>DC rectifier plant (your words)</th><th>UPS</th></tr>
+<tr><td>Voltage</td><td><input type="text" data-k="pv1"></td><td>About 400–600 V DC</td></tr>
+<tr><td>Grounding</td><td><input type="text" data-k="pv2"></td><td>Usually floating (ungrounded)</td></tr>
+<tr><td>Rectifiers</td><td><input type="text" data-k="pv3"></td><td>Usually one per UPS module</td></tr>
+<tr><td>Float / temp comp</td><td><input type="text" data-k="pv4"></td><td>2.25–2.27 V/cell, about −3 mV/°C per cell</td></tr>
+<tr><td>Low-voltage cutoff</td><td><input type="text" data-k="pv5"></td><td>End of discharge, 1.60–1.75 V/cell</td></tr>
+<tr><td>The load</td><td><input type="text" data-k="pv6"></td><td>Inverter: constant power</td></tr></table>
+<h3>The rectifier's budget: the load eats first</h3>
+<ol>
+<li><b>Input window:</b> most units run on the rectifier from about −15% to +10–15% of nominal. Below that, the battery starts carrying load.</li>
+<li><b>Input current limit:</b> the rectifier can only draw so much. On a generator, many UPSs lower it on purpose.</li>
+<li><b>Charger limit:</b> recharge current has its own cap (Liebert EXM example: about 10 A per 50 kVA module).</li></ol>
+<div class="box warn">That's why a UPS goes to battery in a brownout, and why it recharges slowly at high load or on a generator.</div>
+<h3>Constant power: current goes UP as voltage goes down</h3>
+<div class="box">Example: 200 kW load at about 90% efficiency = about 222 kW from the battery. At 480 V that's ≈ 463 A. At 400 V (near end of discharge) it's ≈ 556 A.</div>
+<label class="q">Where does a bad intercell connection show up first on a UPS discharge? Why?</label><textarea data-k="cp1"></textarea>
+<h3>Recharge</h3>
+<label class="q">A 250 kVA UPS has about a 50 A charger. A 15-minute outage took out about 100 Ah. How long is the bulk recharge, at minimum?</label><input type="text" data-k="rc1">
+<h3>Your BCT on a UPS string</h3>
+<div class="cards"><div class="card"><h4>Same</h4>Your capacity test method, load bank and report. Add UPS model, firmware, charger settings and panel float reading.</div>
+<div class="card"><h4>Different</h4>About 500 V DC, usually floating. Less ride-through (or none) while the string is out. The UPS alarms, then has to recharge the string.</div></div>
+<p class="stamp">A UPS "battery test" from the panel is usually a short check, not a capacity test.</p>
+<h3>Simulator</h3>
+<div class="box tip">Open the <b>Battery Charging Simulator</b> file you were sent. Start on the DC Plant tab (you know this one), then switch to UPS and pull the AC on both. Compare. Note what surprised you:</div>
+<textarea data-k="sim1"></textarea>
+<h3>Cells, blocks and strings</h3>
+<div class="cards"><div class="card"><h4>2 V</h4>One lead-acid cell (nominal)</div><div class="card"><h4>12 V</h4>Typical VRLA block: 6 cells in one case</div><div class="card"><h4>~545 V</h4>Example: 240 cells × 2.27 V float</div></div>
+<div class="box tip"><b>String calculator</b>
+<div class="calc" style="margin-top:8px">
+<div><label>Blocks in the string</label><input type="number" id="b_n" data-k="b_n" value="40"></div>
+<div><label>Cells per block</label><input type="number" id="b_c" data-k="b_c" value="6"></div>
+<div><label>Float volts per cell</label><input type="number" step="0.01" id="b_v" data-k="b_v" value="2.27"></div>
+</div><div id="b_out" class="res"></div>
+<p class="stamp">Use the float value from the battery maker's data sheet and the UPS settings, not this default.</p></div>
+<div class="box warn">The UPS charges the whole string as one. One weak block drags the string, and the UPS display won't tell you which one.</div>
+<h3>Float, equalize, heat</h3>
+<ol>
+<li><b>Float:</b> the everyday charge that keeps the string full.</li>
+<li><b>Equalize:</b> a higher charge to even out cells. Many UPS manuals limit or forbid it for VRLA. Check the manual first.</li>
+<li><b>Heat:</b> rule of thumb, life is about halved for every 8 °C (15 °F) above 25 °C (77 °F).</li>
+<li><b>Lithium-ion:</b> a BMS manages it. Charge settings are not field adjustments.</li>
+</ol>
+<h3>Case: the cooked 2-year-old bank</h3>
+<div class="box">Climate-controlled room. A 2-year-old battery bank is already swollen and dry. The batteries weren't defective. <b>What inside the UPS killed them?</b></div>
+<textarea data-k="cooked"></textarea>
+<details class="box noprint"><summary><b>Things to check</b></summary>
+<ol><li>Float voltage set too high.</li><li>Temperature compensation missing, or its sensor failed.</li><li>AC ripple from the rectifier or charger (for example, failing filter capacitors).</li><li>A charger fault or a stuck equalize.</li></ol>
+<p>The UPS is the battery charger. Fix the cause before replacing the bank, or the new bank cooks too.</p></details>
+</section>
+
+<section id="bypass" data-t="Bypass and breaker names" data-n="7">
+<p class="eyebrow">11:25 · Bypass and the Rosetta Stone</p>
+<h2>Five jobs, many names</h2>
+<table><tr><th>The job</th><th>Liebert EXM / NX</th><th>Eaton 9395</th><th>MGE EPS / Galaxy</th><th>Your unit</th></tr>
+<tr><td><b>1. Rectifier input</b></td><td>RIB (EXM) · CB1 (NX)</td><td>CB1 (if fitted) · RIB</td><td>Q1</td><td><input type="text" data-k="r1"></td></tr>
+<tr><td><b>2. Bypass input</b></td><td>BIB</td><td>CB4 · BIB</td><td>Q4S</td><td><input type="text" data-k="r2"></td></tr>
+<tr><td><b>3. Battery</b></td><td>BCB</td><td>Battery disconnect (external)</td><td>QF1</td><td><input type="text" data-k="r3"></td></tr>
+<tr><td><b>4. Output / isolation</b></td><td>MIB</td><td>MIS · MOB</td><td>Q5N</td><td><input type="text" data-k="r4"></td></tr>
+<tr><td><b>5. Maintenance bypass</b></td><td>MBB</td><td>MBP</td><td>Q3BP</td><td><input type="text" data-k="r5"></td></tr></table>
+<p class="stamp">Names vary by model and frame. Confirm on the unit's labels and its own manual. The Liebert NXb (NX 10–30 kVA) uses one rotary switch for four of these jobs.</p>
+<h3>The idea behind a maintenance bypass</h3>
+<div class="cards">
+<div class="card"><h4>1. Sync first</h4>Bypass and inverter must match before the load moves.</div>
+<div class="card"><h4>2. Make before break</h4>Close the new path before opening the old one, so the load never drops.</div>
+<div class="card"><h4>3. Interlocks</h4>Kirk keys and solenoid locks block the wrong order. Never force or defeat one.</div></div>
+<div class="box warn">No brand steps in this guide. The real sequence comes from that unit's manual, every time.</div>
+<h3>Case: the safe swap</h3>
+<div class="box">One bad jar in a single-string UPS. The customer's load can't drop. <b>Can you just open the battery breaker and get to work?</b></div>
+<textarea data-k="swap"></textarea>
+<details class="box noprint"><summary><b>Things to think about</b></summary>
+<ol><li>With the battery breaker open there is no ride-through. If the utility blips, the load can drop. The customer has to know and accept that.</li><li>The string itself is still live in series with the breaker open.</li><li>Moving the load to bypass first means the load isn't protected at all.</li><li>The right sequence comes from the unit's manual and the site's procedure.</li></ol></details>
+</section>
+
+<section id="verify" data-t="Verify before you act" data-n="8">
+<p class="eyebrow">11:45 · Verify before you act</p>
+<h2>Check four things, every unit</h2>
+<table><tr><th>Check</th><th>Where to find it</th><th>Test bay unit: ____</th></tr>
+<tr><td><b>1. Model and frame</b></td><td>The nameplate, not the sales name</td><td><input type="text" data-k="v1"></td></tr>
+<tr><td><b>2. Voltage</b></td><td>Nameplate. 480/480 and 480/208 can use different manuals</td><td><input type="text" data-k="v2"></td></tr>
+<tr><td><b>3. Firmware</b></td><td>The display. Some steps depend on it</td><td><input type="text" data-k="v3"></td></tr>
+<tr><td><b>4. Document and revision</b></td><td>The manual's number and rev match this unit</td><td><input type="text" data-k="v4"></td></tr></table>
+<h3>Real cases from our own manuals</h3>
+<table><tr><th>Unit</th><th>What changed</th></tr>
+<tr><td>Toshiba G9400</td><td>Rev C and Rev H of the manual give different procedures</td></tr>
+<tr><td>Liebert EXL S1</td><td>Procedures apply only to firmware V1.40 and later</td></tr>
+<tr><td>Eaton 9395</td><td>Bypass steps depend on which display panel the unit has</td></tr>
+<tr><td>Liebert NXb</td><td>A 2011 label says "NXb 20"; a 2004 label on the same family just says "NX"</td></tr></table>
+<div class="box tip">Two techs with two revisions of the same manual can both be "following the manual" and do different things.</div>
+</section>
+
+<section id="bay" data-t="Test bay worksheet" data-n="9">
+<p class="eyebrow">1:00 · Test bay</p>
+<h2>Test bay worksheet</h2>
+<p>Fill in one column per unit you look at. Your lead tech will tell you which units are set up today.</p>
+<table><tr><th>Item</th><th>Unit A</th><th>Unit B</th><th>Unit C</th></tr>
+<tr><td>Unit ID (UPS###)</td><td><input type="text" data-k="ua1"></td><td><input type="text" data-k="ub1"></td><td><input type="text" data-k="uc1"></td></tr>
+<tr><td>Model / frame</td><td><input type="text" data-k="ua2"></td><td><input type="text" data-k="ub2"></td><td><input type="text" data-k="uc2"></td></tr>
+<tr><td>kVA / kW</td><td><input type="text" data-k="ua3"></td><td><input type="text" data-k="ub3"></td><td><input type="text" data-k="uc3"></td></tr>
+<tr><td>Input V / output V</td><td><input type="text" data-k="ua4"></td><td><input type="text" data-k="ub4"></td><td><input type="text" data-k="uc4"></td></tr>
+<tr><td>Firmware</td><td><input type="text" data-k="ua5"></td><td><input type="text" data-k="ub5"></td><td><input type="text" data-k="uc5"></td></tr>
+<tr><td>Manual no. and rev</td><td><input type="text" data-k="ua6"></td><td><input type="text" data-k="ub6"></td><td><input type="text" data-k="uc6"></td></tr>
+<tr><td>Rectifier input breaker</td><td><input type="text" data-k="ua7"></td><td><input type="text" data-k="ub7"></td><td><input type="text" data-k="uc7"></td></tr>
+<tr><td>Bypass input breaker</td><td><input type="text" data-k="ua8"></td><td><input type="text" data-k="ub8"></td><td><input type="text" data-k="uc8"></td></tr>
+<tr><td>Battery breaker</td><td><input type="text" data-k="ua9"></td><td><input type="text" data-k="ub9"></td><td><input type="text" data-k="uc9"></td></tr>
+<tr><td>Output / isolation</td><td><input type="text" data-k="ua10"></td><td><input type="text" data-k="ub10"></td><td><input type="text" data-k="uc10"></td></tr>
+<tr><td>Maintenance bypass</td><td><input type="text" data-k="ua11"></td><td><input type="text" data-k="ub11"></td><td><input type="text" data-k="uc11"></td></tr>
+<tr><td>Mode on the panel</td><td><input type="text" data-k="ua12"></td><td><input type="text" data-k="ub12"></td><td><input type="text" data-k="uc12"></td></tr>
+<tr><td>Battery state</td><td><input type="text" data-k="ua13"></td><td><input type="text" data-k="ub13"></td><td><input type="text" data-k="uc13"></td></tr>
+<tr><td>Capacitor wait (label)</td><td><input type="text" data-k="ua14"></td><td><input type="text" data-k="ub14"></td><td><input type="text" data-k="uc14"></td></tr>
+</table>
+</section>
+
+<section id="close" data-t="Closing case" data-n="10">
+<p class="eyebrow">2:15 · Back to the blank screen</p>
+<h2>The blank screen, for real</h2>
+<div class="box"><span class="big">Same unit, screen blank, load running. This time the batteries aren't discharging.</span></div>
+<label class="q">1. What do you know for sure now?</label><textarea data-k="cl1"></textarea>
+<label class="q">2. What could still be live? Name every source.</label><textarea data-k="cl2"></textarea>
+<label class="q">3. If the unit is on bypass, how does that change your answer?</label><textarea data-k="cl3"></textarea>
+<label class="q">4. Is it safe to open the door now? What would you do first?</label><textarea data-k="cl4"></textarea>
+<div class="box tip">Compare this page with your answers from 8:00 (page 1). What changed?</div>
+</section>
+
+<section id="gloss" data-t="Glossary" data-n="11">
+<p class="eyebrow">Reference</p>
+<h2>Glossary</h2>
+<dl class="glos">
+<dt>Rectifier</dt><dd>Turns AC into DC; feeds the DC bus and charges the battery.</dd>
+<dt>Inverter</dt><dd>Turns DC back into AC for the load.</dd>
+<dt>DC bus</dt><dd>The DC link between rectifier, battery and inverter. Its capacitors hold a charge after shutdown.</dd>
+<dt>Static switch</dt><dd>Electronic switch that moves the load between inverter and bypass in milliseconds.</dd>
+<dt>Static bypass</dt><dd>Load fed with raw bypass power through the static switch. Not protected.</dd>
+<dt>Maintenance bypass</dt><dd>Breakers that route power around the whole UPS so it can be worked on. Not protected.</dd>
+<dt>Sync</dt><dd>Bypass and inverter voltage and frequency match, so a transfer is clean.</dd>
+<dt>Make before break</dt><dd>Close the new path before opening the old one.</dd>
+<dt>Kirk key / interlock</dt><dd>Mechanical or electrical lock that forces breakers to operate in a safe order.</dd>
+<dt>EPO</dt><dd>Emergency Power Off. Shuts the UPS output down; check the manual for what it does and doesn't open.</dd>
+<dt>Backfeed</dt><dd>Voltage coming back into the UPS from its output side.</dd>
+<dt>kVA / kW / power factor</dt><dd>Apparent power / real power / the ratio kW ÷ kVA.</dd>
+<dt>VRLA</dt><dd>Valve-regulated lead-acid ("sealed") battery.</dd>
+<dt>Float / equalize</dt><dd>Everyday charge voltage / a higher charge to even out cells.</dd>
+<dt>RIB, BIB, MIB, MBB, BCB</dt><dd>Liebert names: rectifier input, bypass input, maintenance isolation, maintenance bypass, battery circuit breaker.</dd>
+<dt>MIS, MBP, MOB</dt><dd>Eaton names: maintenance isolation, maintenance bypass, module output breaker.</dd>
+</dl>
+</section>
+
+<div class="pager noprint"><button id="prev">◀ Previous</button><button id="next">Next ▶</button></div>
+</main></div>
+<script>
+const KEY='ups101fg_v1';
+let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+if(window.self!==window.top){document.querySelectorAll('header button').forEach(b=>{if(b.textContent.includes('Print'))b.style.display='none'})}
+const secs=[...document.querySelectorAll('section')];
+const nav=document.getElementById('nav'),toc=document.getElementById('toc');
+secs.forEach(s=>{
+ const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span class="n">'+s.dataset.n+'</span>'+s.dataset.t+'<span class="done" data-d="'+s.id+'"></span>';nav.appendChild(a);
+ if(s.id!=='home'){const c=document.createElement('a');c.href='#'+s.id;c.className='card';c.style.textDecoration='none';c.style.color='inherit';c.innerHTML='<b class="tag g">'+s.dataset.n+'</b><h4>'+s.dataset.t+'</h4>';toc.appendChild(c);}
+});
+const jump=document.getElementById('jump');secs.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.dataset.n+'  '+x.dataset.t;jump.appendChild(o)});jump.onchange=()=>go(jump.value);
+function go(id){location.hash=id}
+function show(){const id=(location.hash||'#home').slice(1);const s=document.getElementById(id)||secs[0];
+ secs.forEach(x=>x.classList.toggle('on',x===s));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id));setTimeout(()=>window.scrollTo(0,0),0);jump.value=s.id;}
+window.addEventListener('hashchange',show);
+document.getElementById('prev').onclick=()=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(i>0)go(secs[i-1].id)};
+document.getElementById('next').onclick=()=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(i<secs.length-1)go(secs[i+1].id)};
+document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;
+ if(k in data){if(el.type==='checkbox')el.checked=!!data[k];else el.value=data[k];}
+ el.addEventListener('input',()=>{data[k]=el.type==='checkbox'?el.checked:el.value;save();calc();marks();});});
+function num(id){return parseFloat(document.getElementById(id).value)}
+function calc(){
+ const kva=num('c_kva'),kw=num('c_kw'),l=num('c_lkva'),pf=num('c_pf'),o=document.getElementById('c_out');
+ if([kva,kw,l,pf].every(isFinite)){const lkw=l*pf;const okA=l<=kva,okW=lkw<=kw;
+  o.className='res '+(okA&&okW?'good':'bad');
+  o.textContent='Load = '+l+' kVA and '+lkw.toFixed(1)+' kW.  kVA: '+(okA?'OK':'OVER')+' ('+l+' of '+kva+').  kW: '+(okW?'OK':'OVER')+' ('+lkw.toFixed(1)+' of '+kw+').';}
+ const n=num('b_n'),c=num('b_c'),v=num('b_v'),b=document.getElementById('b_out');
+ if([n,c,v].every(isFinite)){b.className='res bad';b.textContent=(n*c)+' cells × '+v+' V = about '+Math.round(n*c*v)+' V DC float. Treat it as lethal.';}
+}
+function marks(){secs.forEach(s=>{const f=[...s.querySelectorAll('textarea[data-k],input[type=text][data-k]')];const d=nav.querySelector('[data-d="'+s.id+'"]');if(!d||!f.length)return;const n=f.filter(x=>x.value.trim()).length;d.textContent=n?n+'/'+f.length:'';});}
+calc();marks();show();
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js",{scope:"../../"}).catch(function(){})</script></body></html>
