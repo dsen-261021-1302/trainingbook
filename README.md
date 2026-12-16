@@ -25,5 +25,5 @@ Public site: generic training content only. No customer names, sites or job data
 
 ## Change log
 
-- **v0.2 · 2026-12-16**: App-style home (lesson tiles, help, What's new). Back and Home on every page. Online manual libraries (beta): 303 UPS, 1,693 battery, 273 DC power links. Simulator taken off the site ("Future"). Field guide v0.2. noindex on all pages.
+- **v0.2 · 2026-12-16**: App-style home (lesson tiles, help, What's new). Back and Home on every page. Online manual libraries (beta): 303 UPS, 1,693 battery, 288 DC power links. Simulator taken off the site ("Future"). Field guide v0.2. noindex on all pages.
 - **v0.1 · 2026-12-16**: First push: field guide + simulator.
