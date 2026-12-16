@@ -21,7 +21,7 @@
 
 <h2 class="sec">Manual libraries <span class="beta">BETA</span></h2>
 <div class="tiles">
-<a class="tile" href="library/ups/"><span class="ic">⚡</span><b>UPS manuals</b><span>303 online docs · Eaton, Mitsubishi, Toshiba, Vertiv, ABB/GE, Schneider and more</span></a>
+<a class="tile" href="library/ups/"><span class="ic">⚡</span><b>UPS manuals</b><span>296 online docs · Eaton, Mitsubishi, Toshiba, Vertiv, ABB/GE, Schneider and more</span></a>
 <a class="tile" href="library/battery/"><span class="ic">🔋</span><b>Battery manuals</b><span>1,693 online docs · CSB, Leoch, EnerSys, Deka, C&amp;D, Stryten and more</span></a>
 <a class="tile" href="library/dc/"><span class="ic">🔌</span><b>DC power manuals</b><span>288 online docs · Hindle chargers, Vertiv NetSure, Alpha, SENS, La Marche, AMETEK</span></a>
 </div>
@@ -69,14 +69,15 @@
 <main class="wrap" id="v-news" hidden>
 <h2 class="sec">What's new</h2>
 <table class="log"><tr><th style="width:110px">Version</th><th>What changed</th></tr>
-<tr><td><b>v0.2</b><br>2026-12-16</td><td>App-style home page with lesson tiles and help. Back and Home on every page. Online manual libraries (beta): UPS (303), battery (1,693) and DC power (288), links to the makers' own documents only. Simulator set aside as "Future" while it's reworked. Field guide v0.2 (slimmer header on tablets, its own change log). Pages are kept out of search engines.</td></tr>
+<tr><td><b>v0.2.1</b><br>2026-12-16</td><td>Every UPS library link checked through a normal browser: 7 dead links removed, the "not checked" tags are gone. DC library grew to 288 docs.</td></tr>
+<tr><td><b>v0.2</b><br>2026-12-16</td><td>App-style home page with lesson tiles and help. Back and Home on every page. Online manual libraries (beta): UPS (296), battery (1,693) and DC power (288), links to the makers' own documents only. Simulator set aside as "Future" while it's reworked. Field guide v0.2 (slimmer header on tablets, its own change log). Pages are kept out of search engines.</td></tr>
 <tr><td><b>v0.1</b><br>2026-12-16</td><td>First version: UPS 101 Field Guide and Battery Charging Simulator moved from email attachments to a web link that works on iPads.</td></tr>
 </table>
 <p class="muted small">Field guide changes are listed on the guide's own <a href="ups101/guide/#news">What's new</a> page.</p>
 </main>
 
 <script>
-const VER='v0.2 · 2026-12-16';document.querySelectorAll('.ver').forEach(e=>e.textContent=VER);document.getElementById('lastv').textContent='Latest: '+VER;
+const VER='v0.2.1 · 2026-12-16';document.querySelectorAll('.ver').forEach(e=>e.textContent=VER);document.getElementById('lastv').textContent='Latest: '+VER;
 const L=[['case','1','The opening case'],['safety','2','Safety: what can be live'],['inside','3',"What's inside a UPS"],['basics','4','Electrical basics'],['modes','5','Modes, panel and alarms'],['batt','6','Batteries: the UPS as a charger'],['bypass','7','Bypass and breaker names'],['verify','8','Verify before you act'],['bay','9','Test bay worksheet'],['close','10','Closing case'],['gloss','11','Glossary']];
 document.getElementById('lessons').innerHTML=L.map(x=>'<a class="tile" href="ups101/guide/#'+x[0]+'"><span class="n">'+x[1]+'</span><b>'+x[2]+'</b></a>').join('');
 try{const d=JSON.parse(localStorage.getItem('ups101fg_v1')||'{}');const n=Object.values(d).filter(v=>v&&String(v).trim()&&v!==false).length;
