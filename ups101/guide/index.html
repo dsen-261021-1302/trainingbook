@@ -57,6 +57,8 @@ svg text{font-family:Arial,sans-serif}
 .glos dt{font-weight:700;color:var(--navy);margin-top:10px}.glos dd{margin:2px 0 0 0}
 @media (max-width:900px){nav{display:none}#jump{display:inline-block!important;flex:1 1 100%;min-height:40px}header{gap:8px;padding:8px 10px}header h1{font-size:15px}header .wide{display:none}main{padding:16px}h2{font-size:26px}}
 @media print{header,nav,.pager,.noprint{display:none!important}section{display:block!important;page-break-after:always}main{max-width:none;padding:0}.box,.card,table{break-inside:avoid}body{font-size:13px}textarea,input{border:1px solid #999;background:#fff}}
+.lockbox{text-align:center;padding:40px 10px}.lockbox .big{font-size:26px}
+nav a.locked,.card.locked{opacity:.5}
 </style></head>
 <body>
 <header>
@@ -81,11 +83,30 @@ svg text{font-family:Arial,sans-serif}
 <label class="q">Today's date</label><input type="text" data-k="date">
 <h3>The one rule behind every page</h3>
 <div class="box warn"><span class="big">Verify before you act.</span><br>Models, manuals and firmware change, and they can change the procedure. This guide teaches the ideas. The steps for any real unit come from <b>that unit's own, current manual</b>, every time.</div>
+<div class="box" id="lockmsg" hidden><b>🔒 Lessons 1 to 10 open Monday 12/21 at 8:00 AM.</b> Start with <a href="#before">Before class</a>.</div>
 <h3>Pages</h3>
 <div id="toc" class="cards"></div>
-<p class="stamp">Version 0.1 · draft for review · built from the UPS 101 classroom deck</p>
+<p class="stamp">Version 0.3 · see <a href="#news">What's new</a></p>
 </section>
 
+<section id="before" data-t="Before class" data-n="0">
+<p class="eyebrow">Before Monday 12/21 · 8:00 AM · Training room</p>
+<h2>Before class</h2>
+<div class="box tip"><b>The lessons open Monday at 8:00 AM.</b> We'll go through them together in class. Until then, here's all you need.</div>
+<h3>Bring</h3>
+<div class="chk"><input type="checkbox" data-k="b_dev"><span>Your tablet or laptop, charged, with this guide on the home screen (see Help on the TrainingBook home page)</span></div>
+<div class="chk"><input type="checkbox" data-k="b_ppe"><span>Your normal PPE for the test bay in the afternoon</span></div>
+<div class="chk"><input type="checkbox" data-k="b_q"><span>Your questions. There are no dumb ones in a beginner class.</span></div>
+<h3>Think about these (jot a few words)</h3>
+<label class="q">1. How much time have you spent around UPS equipment?</label><textarea data-k="pre1"></textarea>
+<label class="q">2. Have you seen a UPS alarm or go to battery? What happened?</label><textarea data-k="pre2"></textarea>
+<label class="q">3. What about a UPS has never quite made sense to you?</label><textarea data-k="pre3"></textarea>
+<label class="q">4. What do you want to be able to do on a UPS job after this class?</label><textarea data-k="pre4"></textarea>
+<label class="q">5. A battery job on a UPS that went sideways (if you have one)</label><textarea data-k="pre5"></textarea>
+<p class="stamp">These answers stay on your device. We'll talk about them in class.</p>
+<h3>Look around now</h3>
+<p>The <a href="#gloss">Glossary</a> is open now if you want a head start on the words.</p>
+</section>
 <section id="case" data-t="The opening case" data-n="1">
 <p class="eyebrow">8:00 · Opening case</p>
 <h2>The blank screen</h2>
@@ -374,6 +395,7 @@ svg text{font-family:Arial,sans-serif}
 <p class="eyebrow">Change log</p>
 <h2>What's new in this guide</h2>
 <table><tr><th style="width:120px">Version</th><th>What changed</th></tr>
+<tr><td><b>v0.3</b><br>2026-12-16</td><td>Lessons 1 to 10 are locked until class starts (Monday 12/21, 8:00 AM). New "Before class" page: what to bring and 5 questions to think about. Glossary stays open.</td></tr>
 <tr><td><b>v0.2</b><br>2026-12-16</td><td>Now lives in TrainingBook: Back and Home buttons on every page, a slimmer header on phones and tablets, and Print only on laptops. "Saved on this device" wording. Simulator now shown by the instructor (the student version is coming later). Added this change log.</td></tr>
 <tr><td><b>v0.1</b><br>2026-12-16</td><td>Batteries page grown for battery techs: DC plant vs UPS fill-in table, runtime budget, constant power, recharge, BCT on a UPS string. Arc flash and floating DC card. New class times (batteries block is 45 min). Page dropdown on tablets. Read-only view for email previews.</td></tr>
 <tr><td><b>v0.0</b><br>2026-12-15</td><td>First draft: 11 pages that follow the class, fill-in boxes saved on the device, kVA/kW and string calculators, test bay worksheet, glossary.</td></tr>
@@ -396,12 +418,19 @@ secs.forEach(s=>{
  if(s.id!=='home'){const c=document.createElement('a');c.href='#'+s.id;c.className='card';c.style.textDecoration='none';c.style.color='inherit';c.innerHTML='<b class="tag g">'+s.dataset.n+'</b><h4>'+s.dataset.t+'</h4>';toc.appendChild(c);}
 });
 const jump=document.getElementById('jump');secs.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.dataset.n+'  '+x.dataset.t;jump.appendChild(o)});jump.onchange=()=>go(jump.value);
+const OPEN=Date.UTC(2026,11,21,13,0,0); // Mon 12/21/2026 8:00 AM Eastern
+try{if(new URLSearchParams(location.search).has('instructor'))localStorage.setItem('ups101_instr','1')}catch(e){}
+let instr=false;try{instr=localStorage.getItem('ups101_instr')==='1'}catch(e){}
+const LOCKED=new Set(['case','safety','inside','basics','modes','batt','bypass','verify','bay','close']);
+function isLocked(id){return LOCKED.has(id)&&Date.now()<OPEN&&!instr}
+const lockPage=document.createElement('section');lockPage.id='locked';lockPage.innerHTML='<div class="lockbox"><p class="big">🔒 This lesson opens Monday 12/21 at 8:00 AM</p><p>We\'ll go through it together in class. For now, see <a href="#before">Before class</a> or the <a href="#gloss">Glossary</a>.</p></div>';
+document.querySelector('main').insertBefore(lockPage,document.querySelector('.pager'));
 function go(id){location.hash=id}
-function show(){const id=(location.hash||'#home').slice(1);const s=document.getElementById(id)||secs[0];
- secs.forEach(x=>x.classList.toggle('on',x===s));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id));setTimeout(()=>window.scrollTo(0,0),0);jump.value=s.id;}
+function show(){const id=(location.hash||'#home').slice(1);let s=document.getElementById(id)||secs[0];if(isLocked(s.id))s=lockPage;
+ secs.concat([lockPage]).forEach(x=>x.classList.toggle('on',x===s));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id));setTimeout(()=>window.scrollTo(0,0),0);jump.value=s===lockPage?id:s.id;}
 window.addEventListener('hashchange',show);
-document.getElementById('prev').onclick=()=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(i>0)go(secs[i-1].id)};
-document.getElementById('next').onclick=()=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(i<secs.length-1)go(secs[i+1].id)};
+document.getElementById('prev').onclick=()=>{const h=(location.hash||'#home').slice(1);const i=secs.findIndex(s=>s.id===h);if(i>0)go(secs[i-1].id)};
+document.getElementById('next').onclick=()=>{const h=(location.hash||'#home').slice(1);const i=secs.findIndex(s=>s.id===h);if(i<secs.length-1)go(secs[i+1].id)};
 document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;
  if(k in data){if(el.type==='checkbox')el.checked=!!data[k];else el.value=data[k];}
  el.addEventListener('input',()=>{data[k]=el.type==='checkbox'?el.checked:el.value;save();calc();marks();});});
@@ -415,6 +444,9 @@ function calc(){
  if([n,c,v].every(isFinite)){b.className='res bad';b.textContent=(n*c)+' cells × '+v+' V = about '+Math.round(n*c*v)+' V DC float. Treat it as lethal.';}
 }
 function marks(){secs.forEach(s=>{const f=[...s.querySelectorAll('textarea[data-k],input[type=text][data-k]')];const d=nav.querySelector('[data-d="'+s.id+'"]');if(!d||!f.length)return;const n=f.filter(x=>x.value.trim()).length;d.textContent=n?n+'/'+f.length:'';});}
+secs.forEach(x=>{if(isLocked(x.id)){nav.querySelectorAll('a[href="#'+x.id+'"]').forEach(a=>{a.classList.add('locked');a.insertAdjacentText('beforeend',' 🔒')});toc.querySelectorAll('a[href="#'+x.id+'"]').forEach(a=>a.classList.add('locked'));const o=jump.querySelector('option[value="'+x.id+'"]');if(o)o.textContent+=' 🔒';}});
+if(secs.some(x=>isLocked(x.id)))document.getElementById('lockmsg').hidden=false;
+if(instr){const b=document.createElement('span');b.textContent='INSTRUCTOR';b.style.cssText='background:#B42318;color:#fff;border-radius:4px;padding:2px 6px;font-size:11px;font-weight:700';document.querySelector('header h1').appendChild(b)}
 calc();marks();show();
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../../sw.js",{scope:"../../"}).catch(function(){})</script></body></html>
